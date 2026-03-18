@@ -607,6 +607,41 @@ main{flex:1;overflow:hidden;position:relative;}
 .plabel{font-size:.54rem;letter-spacing:.15em;color:var(--text3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;margin-bottom:4px;}
 .p-save{width:100%;margin-top:2px;padding:9px;background:linear-gradient(135deg,var(--accent),rgba(124,111,247,.8));border:none;border-radius:9px;cursor:pointer;font-family:'Sora',sans-serif;font-size:.78rem;font-weight:500;color:#fff;transition:opacity .2s;}
 .p-save:hover{opacity:.9;}
+/* ── GENİŞLETİLMİŞ PROFİL ───────────────────────────────────────────────── */
+.prof-header{background:linear-gradient(160deg,var(--bg3) 0%,var(--bg2) 100%);padding:28px 20px 16px;text-align:center;position:relative;border-bottom:1px solid var(--border);}
+.prof-avatar-wrap{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--diary));display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:600;color:#fff;margin:0 auto 10px;overflow:hidden;cursor:pointer;position:relative;box-shadow:0 0 0 3px rgba(124,111,247,.3);}
+.prof-avatar-wrap img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.prof-avatar-edit{position:absolute;bottom:0;right:0;width:22px;height:22px;border-radius:50%;background:var(--bg);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:.65rem;}
+.prof-header-name{font-size:1rem;font-weight:500;color:var(--text);margin-bottom:4px;}
+.prof-header-badge{font-size:.58rem;font-family:'JetBrains Mono',monospace;color:var(--accent2);letter-spacing:.12em;}
+.prof-tabs{display:flex;border-bottom:1px solid var(--border);background:var(--bg2);}
+.prof-tab{flex:1;padding:9px 0;background:none;border:none;font-family:'Sora',sans-serif;font-size:.7rem;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;}
+.prof-tab.active{color:var(--accent2);border-bottom-color:var(--accent);}
+.prof-body{padding:16px 18px;overflow-y:auto;max-height:58vh;}
+.prof-tab-content{display:none;}
+.prof-tab-content.active{display:block;}
+.prof-badge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px;}
+.prof-badge-opt{padding:7px 6px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);cursor:pointer;text-align:center;transition:all .2s;}
+.prof-badge-opt:hover{border-color:var(--border2);}
+.prof-badge-opt.sel{border-color:var(--accent);background:rgba(124,111,247,.12);}
+.prof-badge-opt .badge-ico{font-size:1.1rem;display:block;margin-bottom:3px;}
+.prof-badge-opt .badge-lbl{font-size:.52rem;font-family:'JetBrains Mono',monospace;color:var(--text3);letter-spacing:.06em;}
+.prof-badge-opt.sel .badge-lbl{color:var(--accent2);}
+.prof-color-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:8px;}
+.prof-color-opt{aspect-ratio:1;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:all .2s;position:relative;}
+.prof-color-opt.sel{border-color:#fff;transform:scale(1.15);}
+.prof-color-opt::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.6rem;color:#fff;opacity:0;}
+.prof-color-opt.sel::after{opacity:1;}
+.prof-stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px;}
+.prof-stat-card{background:var(--bg3);border:1px solid var(--border);border-radius:11px;padding:12px;text-align:center;}
+.prof-stat-num{font-size:1.4rem;font-family:'JetBrains Mono',monospace;font-weight:500;color:var(--accent2);}
+.prof-stat-lbl{font-size:.52rem;font-family:'JetBrains Mono',monospace;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-top:3px;}
+.prof-streak-row{background:linear-gradient(135deg,rgba(124,111,247,.15),rgba(244,114,182,.1));border:1px solid rgba(124,111,247,.2);border-radius:12px;padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.prof-streak-num{font-size:2rem;font-family:'JetBrains Mono',monospace;font-weight:500;color:var(--accent2);}
+.prof-streak-info-lbl{font-size:.78rem;font-weight:400;color:var(--text);}
+.prof-streak-info-sub{font-size:.6rem;font-family:'JetBrains Mono',monospace;color:var(--text3);margin-top:2px;}
+.prof-share-btn{width:100%;padding:11px;background:linear-gradient(135deg,var(--accent),var(--diary));border:none;border-radius:11px;cursor:pointer;font-family:'Sora',sans-serif;font-size:.78rem;font-weight:500;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .2s;}
+.prof-share-btn:hover{opacity:.9;}
 .settings-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);}
 .settings-row:last-child{border-bottom:none;}
 .settings-row-label{font-size:.78rem;font-weight:300;color:var(--text2);}
@@ -1024,17 +1059,67 @@ select.pf option{background:var(--bg2);color:var(--text);}
 
 <!-- PROFILE MODAL -->
 <div class="modal-overlay" id="profileModal">
-  <div class="modal-box">
-    <button class="modal-close-btn" onclick="closeModal('profileModal')">✕</button>
-    <div style="text-align:center;margin-bottom:14px;">
-      <div class="p-avatar-lg" id="profileAvatarLg" onclick="document.getElementById('avatarUpload').click()">
+  <div class="modal-box" style="padding:0;overflow:hidden;max-height:92vh;">
+    <div class="prof-header">
+      <button class="modal-close-btn" onclick="closeModal('profileModal')" style="position:absolute;top:12px;right:12px;">✕</button>
+      <div class="prof-avatar-wrap" onclick="document.getElementById('avatarUpload').click()">
         <img id="profileAvatarImg" src="" style="display:none"><span id="profileAvatarInitials">KY</span>
+        <div class="prof-avatar-edit">📷</div>
       </div>
       <input type="file" id="avatarUpload" accept="image/*" style="display:none" onchange="handleAvatarUpload(event)">
+      <div id="profHeaderName" class="prof-header-name">Kullanıcı</div>
+      <div id="profHeaderBadge" class="prof-header-badge"></div>
     </div>
-    <div class="plabel">Ad Soyad</div><input type="text" class="pf" id="profileName" placeholder="Adınız Soyadınız">
-    <div class="plabel">E-posta</div><input type="text" class="pf" id="profileEmail" placeholder="ornek@eposta.com">
-    <button class="p-save" onclick="saveProfile()">Kaydet</button>
+    <div class="prof-tabs">
+      <button class="prof-tab active" onclick="switchProfTab('info',this)">Profil</button>
+      <button class="prof-tab" onclick="switchProfTab('style',this)">Görünüm</button>
+      <button class="prof-tab" onclick="switchProfTab('stats',this)">İstatistik</button>
+    </div>
+    <div class="prof-body">
+      <!-- INFO -->
+      <div id="profTab-info" class="prof-tab-content active">
+        <div class="plabel">Ad Soyad</div>
+        <input type="text" class="pf" id="profileName" placeholder="Adınız Soyadınız">
+        <div class="plabel">E-posta</div>
+        <input type="text" class="pf" id="profileEmail" placeholder="ornek@eposta.com">
+        <div class="plabel">Biyografi</div>
+        <textarea class="pf" id="profileBio" placeholder="Kendini birkaç cümleyle anlat..." style="min-height:72px;resize:none;line-height:1.6;"></textarea>
+        <div class="plabel">Motto</div>
+        <input type="text" class="pf" id="profileMotto" placeholder="Seni motive eden bir söz...">
+        <div class="plabel">Bu Dönem Hedefim</div>
+        <input type="text" class="pf" id="profileGoal" placeholder="Hedefini yaz...">
+        <div class="plabel" style="margin-bottom:8px;">Unvan</div>
+        <div class="prof-badge-grid" id="profBadgeGrid"></div>
+        <button class="p-save" onclick="saveProfile()">Kaydet</button>
+      </div>
+      <!-- STYLE -->
+      <div id="profTab-style" class="prof-tab-content">
+        <div class="plabel" style="margin-bottom:10px;">Kişisel Renk</div>
+        <div class="prof-color-grid" id="profColorGrid"></div>
+        <div class="plabel" style="margin-top:16px;margin-bottom:8px;">Tema</div>
+        <div id="themeGridInProfile"></div>
+        <button class="p-save" onclick="saveProfile()">Uygula</button>
+      </div>
+      <!-- STATS -->
+      <div id="profTab-stats" class="prof-tab-content">
+        <div class="prof-stat-grid" id="profStatGrid"></div>
+        <div class="prof-streak-row" id="profStreakRow"></div>
+        <button class="prof-share-btn" onclick="generateProfileCard()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Profil Kartı Oluştur
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFİL KARTI OVERLAY -->
+<div class="modal-overlay" id="profileCardModal">
+  <div class="modal-box" style="padding:20px;text-align:center;">
+    <button class="modal-close-btn" onclick="closeModal('profileCardModal')">✕</button>
+    <div style="font-size:.68rem;color:var(--text3);font-family:'JetBrains Mono',monospace;margin-bottom:14px;">Ekran görüntüsü alarak paylaş</div>
+    <div id="profileCardPreview" style="border-radius:16px;overflow:hidden;margin-bottom:14px;"></div>
+    <div style="font-size:.62rem;color:var(--text3);">Kartı basılı tut → Kaydet</div>
   </div>
 </div>
 
@@ -1696,10 +1781,214 @@ function updateWordCount(){
 function openModal(id){document.getElementById(id).classList.add('open');}
 function closeModal(id){document.getElementById(id).classList.remove('open');}
 document.querySelectorAll('.modal-overlay').forEach(el=>el.addEventListener('click',e=>{if(e.target===el)el.classList.remove('open');}));
-function openProfile(){document.getElementById('profileName').value=D.profile.name;document.getElementById('profileEmail').value=D.profile.email;const img=document.getElementById('profileAvatarImg');if(D.profile.avatar){img.src=D.profile.avatar;img.style.display='block';document.getElementById('profileAvatarInitials').style.display='none';}else{img.style.display='none';document.getElementById('profileAvatarInitials').style.display='';}openModal('profileModal');}
-function saveProfile(){D.profile.name=document.getElementById('profileName').value||'Kullanıcı';D.profile.email=document.getElementById('profileEmail').value||'';saveData();updateProfileUI();closeModal('profileModal');showToast('Profil güncellendi ✦');}
-function updateProfileUI(){const p=D.profile;const initials=p.name.split(' ').map(w=>w[0]||'').join('').slice(0,2).toUpperCase();['avatarInitials','drawerAvatarInitials','profileAvatarInitials'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=initials;});document.getElementById('drawerUserName').textContent=p.name;document.getElementById('drawerUserEmail').textContent=p.email;if(p.avatar){['avatarImg','drawerAvatarImg','profileAvatarImg'].forEach(id=>{const el=document.getElementById(id);if(el){el.src=p.avatar;el.style.display='block';}});['avatarInitials','drawerAvatarInitials'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});}}
-function handleAvatarUpload(e){const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=ev=>{D.profile.avatar=ev.target.result;saveData();updateProfileUI();const img=document.getElementById('profileAvatarImg');img.src=ev.target.result;img.style.display='block';document.getElementById('profileAvatarInitials').style.display='none';};r.readAsDataURL(file);}
+const BADGES=[
+  {id:'student',ico:'🎓',lbl:'Öğrenci'},
+  {id:'developer',ico:'💻',lbl:'Geliştirici'},
+  {id:'creative',ico:'🎨',lbl:'Yaratıcı'},
+  {id:'reader',ico:'📚',lbl:'Okuyucu'},
+  {id:'athlete',ico:'🏃',lbl:'Sporcu'},
+  {id:'scientist',ico:'🔬',lbl:'Bilimci'},
+  {id:'musician',ico:'🎵',lbl:'Müzisyen'},
+  {id:'writer',ico:'✍️',lbl:'Yazar'},
+  {id:'explorer',ico:'🌍',lbl:'Kaşif'},
+];
+const ACCENT_COLORS=[
+  {name:'purple',val:'#7c6ff7',val2:'#a89ffe'},
+  {name:'blue',val:'#38bdf8',val2:'#7dd3fc'},
+  {name:'pink',val:'#f472b6',val2:'#f9a8d4'},
+  {name:'green',val:'#4ade80',val2:'#86efac'},
+  {name:'orange',val:'#fb923c',val2:'#fdba74'},
+  {name:'red',val:'#f87171',val2:'#fca5a5'},
+  {name:'yellow',val:'#fbbf24',val2:'#fcd34d'},
+  {name:'teal',val:'#2dd4bf',val2:'#5eead4'},
+  {name:'indigo',val:'#818cf8',val2:'#a5b4fc'},
+  {name:'rose',val:'#fb7185',val2:'#fda4af'},
+  {name:'lime',val:'#a3e635',val2:'#bef264'},
+  {name:'cyan',val:'#22d3ee',val2:'#67e8f9'},
+];
+
+function openProfile(){
+  const p=D.profile;
+  document.getElementById('profileName').value=p.name||'';
+  document.getElementById('profileEmail').value=p.email||'';
+  document.getElementById('profileBio').value=p.bio||'';
+  document.getElementById('profileMotto').value=p.motto||'';
+  document.getElementById('profileGoal').value=p.goal||'';
+  const img=document.getElementById('profileAvatarImg');
+  if(p.avatar){img.src=p.avatar;img.style.display='block';document.getElementById('profileAvatarInitials').style.display='none';}
+  else{img.style.display='none';document.getElementById('profileAvatarInitials').style.display='';}
+  renderBadgeGrid();renderColorGrid();renderProfileStats();
+  switchProfTab('info',document.querySelector('.prof-tab'));
+  openModal('profileModal');
+}
+
+function switchProfTab(tab,btn){
+  document.querySelectorAll('.prof-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.prof-tab-content').forEach(c=>c.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  else document.querySelector('.prof-tab').classList.add('active');
+  document.getElementById('profTab-'+tab).classList.add('active');
+  if(tab==='stats')renderProfileStats();
+  if(tab==='style')renderThemeGridInProfile();
+}
+
+function renderBadgeGrid(){
+  const sel=D.profile.badge||'student';
+  document.getElementById('profBadgeGrid').innerHTML=BADGES.map(b=>`
+    <div class="prof-badge-opt${sel===b.id?' sel':''}" onclick="selectBadge('${b.id}',this)">
+      <span class="badge-ico">${b.ico}</span>
+      <span class="badge-lbl">${b.lbl}</span>
+    </div>`).join('');
+}
+
+function selectBadge(id,el){
+  D.profile.badge=id;
+  document.querySelectorAll('.prof-badge-opt').forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+function renderColorGrid(){
+  const sel=D.profile.accentColor||'purple';
+  document.getElementById('profColorGrid').innerHTML=ACCENT_COLORS.map(c=>`
+    <div class="prof-color-opt${sel===c.name?' sel':''}" style="background:${c.val}"
+      onclick="selectAccentColor('${c.name}','${c.val}','${c.val2}',this)" title="${c.name}"></div>`).join('');
+}
+
+function selectAccentColor(name,val,val2,el){
+  D.profile.accentColor=name;
+  D.profile.accentVal=val;
+  D.profile.accentVal2=val2;
+  document.querySelectorAll('.prof-color-opt').forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel');
+  // Canlı önizleme
+  document.documentElement.style.setProperty('--accent',val);
+  document.documentElement.style.setProperty('--accent2',val2);
+}
+
+function renderThemeGridInProfile(){
+  const cont=document.getElementById('themeGridInProfile');
+  if(!cont)return;
+  const themes=['default','midnight','forest','sunset','ocean','sand'];
+  const labels={default:'Varsayılan',midnight:'Gece',forest:'Orman',sunset:'Gün Batımı',ocean:'Okyanus',sand:'Kum'};
+  const cur=D.profile.theme||'default';
+  cont.innerHTML=`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;">
+    ${themes.map(t=>`<div onclick="applyThemeFromProfile('${t}',this)" style="padding:8px 6px;border-radius:9px;border:1px solid ${cur===t?'var(--accent)':'var(--border)'};background:${cur===t?'rgba(124,111,247,.12)':'var(--bg3)'};cursor:pointer;text-align:center;transition:all .2s;">
+      <div style="font-size:.62rem;font-family:'JetBrains Mono',monospace;color:${cur===t?'var(--accent2)':'var(--text3)'};">${labels[t]}</div>
+    </div>`).join('')}
+  </div>`;
+}
+
+function applyThemeFromProfile(name,el){
+  applyTheme(name);
+  document.querySelectorAll('#themeGridInProfile [onclick]').forEach(e=>{
+    e.style.borderColor='var(--border)';e.style.background='var(--bg3)';
+    e.querySelector('div').style.color='var(--text3)';
+  });
+  el.style.borderColor='var(--accent)';el.style.background='rgba(124,111,247,.12)';
+  el.querySelector('div').style.color='var(--accent2)';
+}
+
+function renderProfileStats(){
+  const streak=calcStreak();
+  const totalCompleted=D.completedTodos.length;
+  const totalNotes=D.notes.length+D.diary.length;
+  const totalPomo=parseInt(localStorage.getItem('capsula_pomo_total')||'0');
+  document.getElementById('profStatGrid').innerHTML=`
+    <div class="prof-stat-card"><div class="prof-stat-num">${D.todos.length+totalCompleted}</div><div class="prof-stat-lbl">Toplam Görev</div></div>
+    <div class="prof-stat-card"><div class="prof-stat-num">${totalCompleted}</div><div class="prof-stat-lbl">Tamamlanan</div></div>
+    <div class="prof-stat-card"><div class="prof-stat-num">${totalNotes}</div><div class="prof-stat-lbl">Not & Günlük</div></div>
+    <div class="prof-stat-card"><div class="prof-stat-num">${D.reading.filter(r=>r.status==='done').length}</div><div class="prof-stat-lbl">Kitap Bitti</div></div>
+  `;
+  const badge=BADGES.find(b=>b.id===(D.profile.badge||'student'));
+  document.getElementById('profStreakRow').innerHTML=`
+    <div class="prof-streak-num">${streak}🔥</div>
+    <div><div class="prof-streak-info-lbl">Günlük Seri</div><div class="prof-streak-info-sub">Arka arkaya aktif gün</div></div>
+  `;
+}
+
+function saveProfile(){
+  D.profile.name=document.getElementById('profileName').value.trim()||'Kullanıcı';
+  D.profile.email=document.getElementById('profileEmail').value.trim()||'';
+  D.profile.bio=document.getElementById('profileBio').value.trim();
+  D.profile.motto=document.getElementById('profileMotto').value.trim();
+  D.profile.goal=document.getElementById('profileGoal').value.trim();
+  saveData();updateProfileUI();closeModal('profileModal');showToast('Profil güncellendi ✦');
+}
+
+function updateProfileUI(){
+  const p=D.profile;
+  const initials=p.name.split(' ').map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
+  ['avatarInitials','drawerAvatarInitials','profileAvatarInitials'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=initials;});
+  document.getElementById('drawerUserName').textContent=p.name;
+  document.getElementById('drawerUserEmail').textContent=p.email||'';
+  // Header profil adı ve badge
+  const hname=document.getElementById('profHeaderName');if(hname)hname.textContent=p.name;
+  const hbadge=document.getElementById('profHeaderBadge');
+  if(hbadge){const b=BADGES.find(x=>x.id===(p.badge||'student'));if(b)hbadge.textContent=b.ico+' '+b.lbl;}
+  // Accent rengi uygula
+  if(p.accentVal){document.documentElement.style.setProperty('--accent',p.accentVal);document.documentElement.style.setProperty('--accent2',p.accentVal2||p.accentVal);}
+  if(p.avatar){
+    ['avatarImg','drawerAvatarImg','profileAvatarImg'].forEach(id=>{const el=document.getElementById(id);if(el){el.src=p.avatar;el.style.display='block';}});
+    ['avatarInitials','drawerAvatarInitials'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});
+  }
+}
+
+function handleAvatarUpload(e){
+  const file=e.target.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    D.profile.avatar=ev.target.result;saveData();updateProfileUI();
+    const img=document.getElementById('profileAvatarImg');
+    img.src=ev.target.result;img.style.display='block';
+    document.getElementById('profileAvatarInitials').style.display='none';
+  };
+  r.readAsDataURL(file);
+}
+
+function generateProfileCard(){
+  const p=D.profile;
+  const badge=BADGES.find(b=>b.id===(p.badge||'student'))||BADGES[0];
+  const streak=calcStreak();
+  const accent=p.accentVal||'#7c6ff7';
+  const accent2=p.accentVal2||'#a89ffe';
+  const initials=p.name.split(' ').map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
+  const card=`
+  <div style="width:320px;background:linear-gradient(145deg,#0d0d12,#1c1c28);border-radius:20px;padding:28px;font-family:'Sora',sans-serif;border:1px solid rgba(255,255,255,0.1);position:relative;overflow:hidden;">
+    <div style="position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,${accent}33,transparent 70%);pointer-events:none;"></div>
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+      <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,${accent},${p.diary||'#f472b6'});display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;color:#fff;flex-shrink:0;box-shadow:0 0 20px ${accent}55;overflow:hidden;">
+        ${p.avatar?`<img src="${p.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`:`<span>${initials}</span>`}
+      </div>
+      <div>
+        <div style="font-size:1rem;font-weight:500;color:#f0eeff;">${escHtml(p.name)}</div>
+        <div style="font-size:.62rem;font-family:'JetBrains Mono',monospace;color:${accent2};margin-top:3px;">${badge.ico} ${badge.lbl}</div>
+      </div>
+    </div>
+    ${p.motto?`<div style="font-size:.75rem;color:rgba(240,238,255,.55);font-style:italic;border-left:2px solid ${accent};padding-left:10px;margin-bottom:16px;line-height:1.5;">"${escHtml(p.motto)}"</div>`:''}
+    ${p.goal?`<div style="background:rgba(255,255,255,.04);border-radius:10px;padding:10px 12px;margin-bottom:16px;"><div style="font-size:.48rem;letter-spacing:.18em;color:rgba(240,238,255,.3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;margin-bottom:4px;">Bu Dönem Hedefim</div><div style="font-size:.76rem;color:rgba(240,238,255,.75);">${escHtml(p.goal)}</div></div>`:''}
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;">
+      <div style="text-align:center;background:rgba(255,255,255,.04);border-radius:10px;padding:10px 6px;">
+        <div style="font-size:1.1rem;font-family:'JetBrains Mono',monospace;font-weight:600;color:${accent2};">${D.completedTodos.length}</div>
+        <div style="font-size:.48rem;color:rgba(240,238,255,.3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.1em;margin-top:3px;">Tamamlanan</div>
+      </div>
+      <div style="text-align:center;background:rgba(255,255,255,.04);border-radius:10px;padding:10px 6px;">
+        <div style="font-size:1.1rem;font-family:'JetBrains Mono',monospace;font-weight:600;color:${accent2};">${streak}🔥</div>
+        <div style="font-size:.48rem;color:rgba(240,238,255,.3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.1em;margin-top:3px;">Seri</div>
+      </div>
+      <div style="text-align:center;background:rgba(255,255,255,.04);border-radius:10px;padding:10px 6px;">
+        <div style="font-size:1.1rem;font-family:'JetBrains Mono',monospace;font-weight:600;color:${accent2};">${D.notes.length+D.diary.length}</div>
+        <div style="font-size:.48rem;color:rgba(240,238,255,.3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.1em;margin-top:3px;">Not</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <div style="font-size:.5rem;font-family:'JetBrains Mono',monospace;color:rgba(240,238,255,.2);letter-spacing:.15em;">CAPSULA ✦ ${new Date().toLocaleDateString('tr-TR')}</div>
+    </div>
+  </div>`;
+  document.getElementById('profileCardPreview').innerHTML=card;
+  closeModal('profileModal');
+  openModal('profileCardModal');
+}
+// (handleAvatarUpload yukarıda tanımlı)
 function showConfirm(msg,onYes){_confirmCb=onYes;document.getElementById('confirmMsg').textContent=msg;openModal('confirmModal');}
 function confirmYes(){closeModal('confirmModal');if(_confirmCb){_confirmCb();_confirmCb=null;}}
 function confirmNo(){closeModal('confirmModal');_confirmCb=null;}
